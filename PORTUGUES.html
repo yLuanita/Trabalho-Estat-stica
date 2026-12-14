@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Lais Lauren, Luana Trindade e Lucas Almeida">
+
+<title>Análise Exploratória de Dados</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="PORTUGUES_files/libs/clipboard/clipboard.min.js"></script>
+<script src="PORTUGUES_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="PORTUGUES_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="PORTUGUES_files/libs/quarto-html/popper.min.js"></script>
+<script src="PORTUGUES_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="PORTUGUES_files/libs/quarto-html/anchor.min.js"></script>
+<link href="PORTUGUES_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="PORTUGUES_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="PORTUGUES_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="PORTUGUES_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="PORTUGUES_files/libs/bootstrap/bootstrap-5b0f3d3497c491e503a080a5c0cfc36f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: #EC407A;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: #EC407A;
+      }
+</style>
+<link href="PORTUGUES_files/libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+
+<script src="PORTUGUES_files/libs/pagedtable-1.1/js/pagedtable.js"></script>
+
+<style>
+.quarto-title-banner {
+  background-color: #EC407A !important;
+}
+.quarto-title-banner h1,
+.quarto-title-banner .subtitle,
+.quarto-title-banner .quarto-title-meta,
+.quarto-title-banner .quarto-title-meta-heading,
+.quarto-title-banner .quarto-title-meta-contents {
+  color: white !important;
+}
+</style>
+
+
+</head>
+
+<body class="quarto-light">
+
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Análise Exploratória de Dados</h1>
+            <p class="subtitle lead">Desempenho em Língua Portuguesa</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Lais Lauren, Luana Trindade e Lucas Almeida </p>
+            </div>
+    </div>
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Neste trabalho</h2>
+   
+  <ul>
+  <li><a href="#introdução" id="toc-introdução" class="nav-link active" data-scroll-target="#introdução"><span class="header-section-number">1</span> Introdução</a></li>
+  <li><a href="#conhecimento-e-organização-dos-dados" id="toc-conhecimento-e-organização-dos-dados" class="nav-link" data-scroll-target="#conhecimento-e-organização-dos-dados"><span class="header-section-number">2</span> Conhecimento e Organização dos Dados</a>
+  <ul class="collapse">
+  <li><a href="#estrutura-do-banco" id="toc-estrutura-do-banco" class="nav-link" data-scroll-target="#estrutura-do-banco"><span class="header-section-number">2.1</span> Estrutura do Banco</a></li>
+  <li><a href="#classificação-das-variáveis" id="toc-classificação-das-variáveis" class="nav-link" data-scroll-target="#classificação-das-variáveis"><span class="header-section-number">2.2</span> Classificação das Variáveis</a></li>
+  <li><a href="#qualidade-dos-dados" id="toc-qualidade-dos-dados" class="nav-link" data-scroll-target="#qualidade-dos-dados"><span class="header-section-number">2.3</span> Qualidade dos Dados</a></li>
+  </ul></li>
+  <li><a href="#análise-exploratória-univariada" id="toc-análise-exploratória-univariada" class="nav-link" data-scroll-target="#análise-exploratória-univariada"><span class="header-section-number">3</span> Análise Exploratória Univariada</a>
+  <ul class="collapse">
+  <li><a href="#distribuição-de-frequências" id="toc-distribuição-de-frequências" class="nav-link" data-scroll-target="#distribuição-de-frequências"><span class="header-section-number">3.1</span> Distribuição de Frequências</a></li>
+  <li><a href="#medidas-de-resumo" id="toc-medidas-de-resumo" class="nav-link" data-scroll-target="#medidas-de-resumo"><span class="header-section-number">3.2</span> Medidas de Resumo</a></li>
+  <li><a href="#histograma---variável-g3" id="toc-histograma---variável-g3" class="nav-link" data-scroll-target="#histograma---variável-g3"><span class="header-section-number">3.3</span> Histograma - Variável G3</a></li>
+  <li><a href="#boxplot---variável-g3" id="toc-boxplot---variável-g3" class="nav-link" data-scroll-target="#boxplot---variável-g3"><span class="header-section-number">3.4</span> Boxplot - Variável G3</a></li>
+  </ul></li>
+  <li><a href="#análise-bivariada---escola-x-endereço" id="toc-análise-bivariada---escola-x-endereço" class="nav-link" data-scroll-target="#análise-bivariada---escola-x-endereço"><span class="header-section-number">4</span> Análise Bivariada - Escola x Endereço</a>
+  <ul class="collapse">
+  <li><a href="#tabela-de-contigência" id="toc-tabela-de-contigência" class="nav-link" data-scroll-target="#tabela-de-contigência"><span class="header-section-number">4.1</span> Tabela de Contigência</a></li>
+  <li><a href="#distribuições-de-condicionais" id="toc-distribuições-de-condicionais" class="nav-link" data-scroll-target="#distribuições-de-condicionais"><span class="header-section-number">4.2</span> Distribuições de Condicionais</a></li>
+  <li><a href="#representação-por-barras-agrupadas" id="toc-representação-por-barras-agrupadas" class="nav-link" data-scroll-target="#representação-por-barras-agrupadas"><span class="header-section-number">4.3</span> Representação por Barras Agrupadas</a></li>
+  <li><a href="#grau-de-associação---usando-v-de-cramér" id="toc-grau-de-associação---usando-v-de-cramér" class="nav-link" data-scroll-target="#grau-de-associação---usando-v-de-cramér"><span class="header-section-number">4.4</span> Grau de Associação - Usando V de Cramér</a></li>
+  </ul></li>
+  <li><a href="#associação-entre-duas-variáveis-quantitativas---nota-do-1º-período-g1-x-nota-final-g3" id="toc-associação-entre-duas-variáveis-quantitativas---nota-do-1º-período-g1-x-nota-final-g3" class="nav-link" data-scroll-target="#associação-entre-duas-variáveis-quantitativas---nota-do-1º-período-g1-x-nota-final-g3"><span class="header-section-number">5</span> Associação entre Duas Variáveis Quantitativas - Nota do 1º período (G1) x Nota Final (G3)</a>
+  <ul class="collapse">
+  <li><a href="#diagrama-de-dispersão" id="toc-diagrama-de-dispersão" class="nav-link" data-scroll-target="#diagrama-de-dispersão"><span class="header-section-number">5.1</span> Diagrama de Dispersão</a></li>
+  <li><a href="#medidas-de-associação" id="toc-medidas-de-associação" class="nav-link" data-scroll-target="#medidas-de-associação"><span class="header-section-number">5.2</span> Medidas de Associação</a></li>
+  </ul></li>
+  <li><a href="#associação-entre-variável-qualitativa-e-quantitativa---nota-final-por-escola" id="toc-associação-entre-variável-qualitativa-e-quantitativa---nota-final-por-escola" class="nav-link" data-scroll-target="#associação-entre-variável-qualitativa-e-quantitativa---nota-final-por-escola"><span class="header-section-number">6</span> Associação entre Variável Qualitativa e Quantitativa - Nota Final por Escola</a>
+  <ul class="collapse">
+  <li><a href="#medidas-de-resumo-por-grupo" id="toc-medidas-de-resumo-por-grupo" class="nav-link" data-scroll-target="#medidas-de-resumo-por-grupo"><span class="header-section-number">6.1</span> Medidas de Resumo por Grupo</a></li>
+  <li><a href="#representação-gráfica-boxplot" id="toc-representação-gráfica-boxplot" class="nav-link" data-scroll-target="#representação-gráfica-boxplot"><span class="header-section-number">6.2</span> Representação Gráfica (Boxplot)</a></li>
+  <li><a href="#representação-gráfica-histograma-por-grupo" id="toc-representação-gráfica-histograma-por-grupo" class="nav-link" data-scroll-target="#representação-gráfica-histograma-por-grupo"><span class="header-section-number">6.3</span> Representação Gráfica (Histograma por Grupo)</a></li>
+  <li><a href="#comparação-das-distribuições" id="toc-comparação-das-distribuições" class="nav-link" data-scroll-target="#comparação-das-distribuições"><span class="header-section-number">6.4</span> Comparação das Distribuições</a></li>
+  <li><a href="#grau-de-associação-por-meio-da-variabilidade" id="toc-grau-de-associação-por-meio-da-variabilidade" class="nav-link" data-scroll-target="#grau-de-associação-por-meio-da-variabilidade"><span class="header-section-number">6.5</span> Grau de Associação por meio da Variabilidade</a></li>
+  </ul></li>
+  <li><a href="#exploração-multivariada" id="toc-exploração-multivariada" class="nav-link" data-scroll-target="#exploração-multivariada"><span class="header-section-number">7</span> Exploração Multivariada</a>
+  <ul class="collapse">
+  <li><a href="#comparação-das-escalas" id="toc-comparação-das-escalas" class="nav-link" data-scroll-target="#comparação-das-escalas"><span class="header-section-number">7.1</span> Comparação das Escalas</a></li>
+  <li><a href="#padronização" id="toc-padronização" class="nav-link" data-scroll-target="#padronização"><span class="header-section-number">7.2</span> Padronização</a></li>
+  <li><a href="#matriz-de-correlações" id="toc-matriz-de-correlações" class="nav-link" data-scroll-target="#matriz-de-correlações"><span class="header-section-number">7.3</span> Matriz de Correlações</a></li>
+  <li><a href="#representações-multivariadas" id="toc-representações-multivariadas" class="nav-link" data-scroll-target="#representações-multivariadas"><span class="header-section-number">7.4</span> Representações Multivariadas</a></li>
+  <li><a href="#distâncias-entre-observações" id="toc-distâncias-entre-observações" class="nav-link" data-scroll-target="#distâncias-entre-observações"><span class="header-section-number">7.5</span> Distâncias entre Observações</a></li>
+  </ul></li>
+  <li><a href="#conclusão" id="toc-conclusão" class="nav-link" data-scroll-target="#conclusão"><span class="header-section-number">8</span> Conclusão</a></li>
+  <li><a href="#declaração-de-uso-de-inteligência-artificial" id="toc-declaração-de-uso-de-inteligência-artificial" class="nav-link" data-scroll-target="#declaração-de-uso-de-inteligência-artificial"><span class="header-section-number">9</span> Declaração de Uso de Inteligência Artificial</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="introdução" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introdução</h1>
+<p>Este trabalho tem como objetivo analisar o desempenho dos alunos em Língua Portuguesa, a partir do banco de dados student-por.csv. Serão realizadas análises descritivas univariadas e bivariadas, análise de regressão e análise de componentes principais (PCA), buscando identificar os principais fatores associados à nota final (G3).</p>
+</section>
+<section id="conhecimento-e-organização-dos-dados" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Conhecimento e Organização dos Dados</h1>
+<p>Antes de iniciar a análise, foi iniciado a busca para compreender o banco de dados utilizado. O arquivo é o student-por.csv, com 649 alunos e 33 variáveis sobre perfil, rotina e notas em Língua Portuguesa. Inicialmente, foi feita uma análise geral do banco, verificando o tamanho, o nome das colunas e a existência de dados faltantes.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dados <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"student-por.csv"</span>, <span class="at">sep=</span><span class="st">";"</span>, <span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(dados) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 649  33</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(dados) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 649</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ncol</span>(dados) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 33</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(dados) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "school"     "sex"        "age"        "address"    "famsize"   
+ [6] "Pstatus"    "Medu"       "Fedu"       "Mjob"       "Fjob"      
+[11] "reason"     "guardian"   "traveltime" "studytime"  "failures"  
+[16] "schoolsup"  "famsup"     "paid"       "activities" "nursery"   
+[21] "higher"     "internet"   "romantic"   "famrel"     "freetime"  
+[26] "goout"      "Dalc"       "Walc"       "health"     "absences"  
+[31] "G1"         "G2"         "G3"        </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(dados))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<section id="estrutura-do-banco" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="estrutura-do-banco"><span class="header-section-number">2.1</span> Estrutura do Banco</h2>
+<p>Na estrutura, o R mostrou que são 649 linhas e 33 colunas, sem nenhum valor faltante, o que facilitou o trabalho. As colunas misturam informações da escola, da família e do próprio aluno, como idade, sexo, endereço, escolaridade dos pais, tempo de estudo, faltas e as notas G1, G2 e G3. A variável mais importante para o estudo é a G3, que corresponde à nota final.</p>
+</section>
+<section id="classificação-das-variáveis" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="classificação-das-variáveis"><span class="header-section-number">2.2</span> Classificação das Variáveis</h2>
+<p>Em seguida, foram separadas as variáveis em dois tipos para organizar melhor a análise. As qualitativas são as de categoria, como escola, sexo, endereço, entre outras. Já as quantitativas são as numéricas, como idade, escolaridade dos pais, tempo de deslocamento, tempo de estudo, reprovações, faltas e as notas. Essa divisão ajudou a escolher o tipo adequado de gráfico e resumo para cada uma.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variável</th>
+<th>Significado</th>
+<th>Classificação</th>
+<th>Escala</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">School</td>
+<td>Escola Frequentada</td>
+<td>Qualitativa Nominal</td>
+<td>GP ou MS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sex</td>
+<td>Sexo do Estudante</td>
+<td>Qualitativa Nominal</td>
+<td>F ou M</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Address</td>
+<td>Tipo de Endereço</td>
+<td>Qualitativa Nominal</td>
+<td>U ou R</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age</td>
+<td>Idade de Estudante</td>
+<td>Quantitativa Discreta</td>
+<td>Anos</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Absences</td>
+<td>Número de Faltas</td>
+<td>Quantitativa Discreta</td>
+<td>Faltas</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">G1</td>
+<td>Nota de 1º Período</td>
+<td>Quantitativa Discreta</td>
+<td>0 a 20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">G3</td>
+<td>Nota Final</td>
+<td>Quantitativa Discreta</td>
+<td>0 a 20</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="qualidade-dos-dados" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="qualidade-dos-dados"><span class="header-section-number">2.3</span> Qualidade dos Dados</h2>
+<p>Valores ausentes (computados):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(dados))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    school        sex        age    address    famsize    Pstatus       Medu 
+         0          0          0          0          0          0          0 
+      Fedu       Mjob       Fjob     reason   guardian traveltime  studytime 
+         0          0          0          0          0          0          0 
+  failures  schoolsup     famsup       paid activities    nursery     higher 
+         0          0          0          0          0          0          0 
+  internet   romantic     famrel   freetime      goout       Dalc       Walc 
+         0          0          0          0          0          0          0 
+    health   absences         G1         G2         G3 
+         0          0          0          0          0 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(dados))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>Valores aparentemente impossíveis - intervalos (computados):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>age)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  15.00   16.00   17.00   16.74   18.00   22.00 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>absences)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   0.000   2.000   3.659   6.000  32.000 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>G1)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    0.0    10.0    11.0    11.4    13.0    19.0 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>G2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   0.00   10.00   11.00   11.57   13.00   19.00 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados<span class="sc">$</span>G3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   0.00   10.00   12.00   11.91   14.00   19.00 </code></pre>
+</div>
+</div>
+<p>Valores inconsistentes - Ex.: idade fora de 15 a 22, notas fora de 0 a 20 e faltas negativas (computados):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(dados<span class="sc">$</span>age <span class="sc">&lt;</span> <span class="dv">15</span> <span class="sc">|</span> dados<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">22</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(dados<span class="sc">$</span>G1 <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> dados<span class="sc">$</span>G1 <span class="sc">&gt;</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(dados<span class="sc">$</span>G2 <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> dados<span class="sc">$</span>G2 <span class="sc">&gt;</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(dados<span class="sc">$</span>G3 <span class="sc">&lt;</span> <span class="dv">0</span> <span class="sc">|</span> dados<span class="sc">$</span>G3 <span class="sc">&gt;</span> <span class="dv">20</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(dados<span class="sc">$</span>absences <span class="sc">&lt;</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>Categorias - possíveis problemas de codificação (computados):</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(dados<span class="sc">$</span>school)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ GP  MS 
+423 226 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(dados<span class="sc">$</span>sex)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  F   M 
+383 266 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(dados<span class="sc">$</span>address)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+  R   U 
+197 452 </code></pre>
+</div>
+</div>
+<ul>
+<li><p><strong>Valores ausentes:</strong> Foi verificada a existência de valores ausentes em todas as variáveis e nenhum valor ausente foi encontrado.</p></li>
+<li><p><strong>Valores aparentemente impossíveis:</strong> Todas as variáveis estão dentro dos intervalos esperados. A idade varia entre 15 e 22 anos, as notas G1, G2 e G3 variam entre 0 e 20 pontos, e as faltas variam entre 0 e 32, sem valores negativos ou acima do máximo possível.</p></li>
+<li><p><strong>Valores inconsistentes:</strong> Não foram encontradas inconsistências. Não há idades impossíveis, notas fora de 0 a 20, nem faltas negativas.</p></li>
+<li><p><strong>Categorias com possíveis problemas de codificação:</strong> As variáveis qualitativas apresentam apenas as categorias esperadas, sem erros de digitação ou categorias estranhas. Escola tem apenas GP e MS, sexo tem apenas F e M, e endereço tem apenas R e U.</p></li>
+</ul>
+<p><em>Nenhuma alteração ou exclusão de observação foi realizada, pois não foi encontrado nenhum problema que justificasse modificar o banco.</em></p>
+</section>
+</section>
+<section id="análise-exploratória-univariada" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Análise Exploratória Univariada</h1>
+<p>A variável analisada é a G3, correspondente à nota final do estudante em Língua Portuguesa.</p>
+<section id="distribuição-de-frequências" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="distribuição-de-frequências"><span class="header-section-number">3.1</span> Distribuição de Frequências</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>freq_abs <span class="ot">&lt;-</span> <span class="fu">table</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>freq_rel <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(freq_abs)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>freq_perc <span class="ot">&lt;-</span> freq_rel <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>tabela_G3 <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Nota =</span> <span class="fu">as.numeric</span>(<span class="fu">names</span>(freq_abs)),</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Frequencia_Absoluta =</span> <span class="fu">as.vector</span>(freq_abs),</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Frequencia_Relativa =</span> <span class="fu">round</span>(<span class="fu">as.vector</span>(freq_rel), <span class="dv">4</span>),</span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Frequencia_Percentual =</span> <span class="fu">round</span>(<span class="fu">as.vector</span>(freq_perc), <span class="dv">2</span>)</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>tabela_G3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["Nota"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["Frequencia_Absoluta"],"name":[2],"type":["int"],"align":["right"]},{"label":["Frequencia_Relativa"],"name":[3],"type":["dbl"],"align":["right"]},{"label":["Frequencia_Percentual"],"name":[4],"type":["dbl"],"align":["right"]}],"data":[{"1":"0","2":"15","3":"0.0231","4":"2.31"},{"1":"1","2":"1","3":"0.0015","4":"0.15"},{"1":"5","2":"1","3":"0.0015","4":"0.15"},{"1":"6","2":"3","3":"0.0046","4":"0.46"},{"1":"7","2":"10","3":"0.0154","4":"1.54"},{"1":"8","2":"35","3":"0.0539","4":"5.39"},{"1":"9","2":"35","3":"0.0539","4":"5.39"},{"1":"10","2":"97","3":"0.1495","4":"14.95"},{"1":"11","2":"104","3":"0.1602","4":"16.02"},{"1":"12","2":"72","3":"0.1109","4":"11.09"},{"1":"13","2":"82","3":"0.1263","4":"12.63"},{"1":"14","2":"63","3":"0.0971","4":"9.71"},{"1":"15","2":"49","3":"0.0755","4":"7.55"},{"1":"16","2":"36","3":"0.0555","4":"5.55"},{"1":"17","2":"29","3":"0.0447","4":"4.47"},{"1":"18","2":"15","3":"0.0231","4":"2.31"},{"1":"19","2":"2","3":"0.0031","4":"0.31"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>A tabela apresenta, para cada nota final, a quantidade de alunos que obteve aquela nota (frequência absoluta), a proporção (frequência relativa) e a porcentagem (frequência percentual).</p>
+</section>
+<section id="medidas-de-resumo" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="medidas-de-resumo"><span class="header-section-number">3.2</span> Medidas de Resumo</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>media <span class="ot">&lt;-</span> <span class="fu">mean</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>mediana <span class="ot">&lt;-</span> <span class="fu">median</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(dados<span class="sc">$</span>G3, <span class="fl">0.25</span>)</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">quantile</span>(dados<span class="sc">$</span>G3, <span class="fl">0.75</span>)</span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>desvio <span class="ot">&lt;-</span> <span class="fu">sd</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>aiq <span class="ot">&lt;-</span> <span class="fu">IQR</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>minimo <span class="ot">&lt;-</span> <span class="fu">min</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>maximo <span class="ot">&lt;-</span> <span class="fu">max</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>cv <span class="ot">&lt;-</span> (desvio <span class="sc">/</span> media) <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>medidas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Medida =</span> <span class="fu">c</span>(<span class="st">"Média (x̄)"</span>, <span class="st">"Mediana (Md)"</span>, <span class="st">"1º Quartil (Q1)"</span>, <span class="st">"3º Quartil (Q3)"</span>, <span class="st">"Desvio-padrão (s)"</span>, <span class="st">"Amplitude Interquartil (AIQ)"</span>, <span class="st">"Mínimo"</span>, <span class="st">"Máximo"</span>, <span class="st">"Coeficiente de Variação (CV)"</span>),</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Valor =</span> <span class="fu">round</span>(<span class="fu">c</span>(media, mediana, q1, q3, desvio, aiq, minimo, maximo, cv), <span class="dv">2</span>)</span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>medidas</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["Medida"],"name":[1],"type":["chr"],"align":["left"]},{"label":["Valor"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"Média (x̄)","2":"11.91"},{"1":"Mediana (Md)","2":"12.00"},{"1":"1º Quartil (Q1)","2":"10.00"},{"1":"3º Quartil (Q3)","2":"14.00"},{"1":"Desvio-padrão (s)","2":"3.23"},{"1":"Amplitude Interquartil (AIQ)","2":"4.00"},{"1":"Mínimo","2":"0.00"},{"1":"Máximo","2":"19.00"},{"1":"Coeficiente de Variação (CV)","2":"27.13"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<p>A nota final média foi de aproximadamente 11,91, com mediana de 12, indicando que metade dos alunos tirou 12 ou mais. O desvio-padrão foi de cerca de 3,23, mostrando uma variação moderada nas notas.</p>
+</section>
+<section id="histograma---variável-g3" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="histograma---variável-g3"><span class="header-section-number">3.3</span> Histograma - Variável G3</h2>
+<p>O histograma mostra como as notas finais se distribuem. Observa-se que a maioria dos alunos concentra-se entre 10 e 14 pontos, com poucos alunos com notas muito baixas ou muito altas.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(dados<span class="sc">$</span>G3,</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Histograma da Nota Final (G3)"</span>,</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Nota Final (G3) - pontos"</span>,</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Quantidade de Alunos"</span>,</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"pink"</span>,</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">border =</span> <span class="st">"pink4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="boxplot---variável-g3" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="boxplot---variável-g3"><span class="header-section-number">3.4</span> Boxplot - Variável G3</h2>
+<p>O boxplot mostra a mediana em torno de 12 pontos, com a maior parte das notas entre o primeiro e o terceiro quartil. Observam-se alguns valores baixos, considerados valores atípicos, que representam alunos com notas muito abaixo da maioria.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(dados<span class="sc">$</span>G3,</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Boxplot da Nota Final (G3)"</span>,</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Nota Final (G3) - pontos"</span>,</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"pink"</span>,</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">border =</span> <span class="st">"pink4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Interpretação:</strong></p>
+<p>A distribuição da nota final (G3) apresenta posição central em torno de 12 pontos, tanto pela média de 11,91 quanto pela mediana de 12. Isso indica que o aluno típico da amostra obteve uma nota em torno de 12 pontos em Língua Portuguesa.</p>
+<p>Quanto à dispersão, o desvio-padrão foi de aproximadamente 3,23 pontos e o coeficiente de variação de cerca de 27,1%, indicando uma variação moderada das notas em torno da média. A amplitude interquartil foi de cerca de 4 pontos, mostrando que os 50% centrais dos alunos obtiveram notas entre aproximadamente 10 e 14 pontos.</p>
+<p>A comparação entre a média (11,91) e a mediana (12) mostra valores muito próximos, o que sugere uma distribuição aproximadamente simétrica, sem uma assimetria muito forte. A leve diferença, com média um pouco abaixo da mediana, indica uma leve assimetria à esquerda, influenciada por algumas notas muito baixas.</p>
+<p>Em relação à forma da distribuição, observada no histograma, as notas concentram-se entre 10 e 14 pontos, com uma forma próxima de um sino, mas com uma cauda à esquerda. No boxplot, observa-se a presença de algumas observações potencialmente atípicas, correspondentes a alunos com notas iguais a 0 ou muito próximas de zero, bem abaixo da maioria da turma.</p>
+<p>Por fim, como a distribuição não apresenta assimetria forte e a média e a mediana são semelhantes, ambas as medidas são adequadas para resumir a posição central. Entretanto, por conta dos valores atípicos baixos, a mediana é um pouco mais robusta para representar o aluno típico, enquanto o desvio-padrão deve ser interpretado com cuidado, pois ele é influenciado por esses valores extremos.</p>
+</section>
+</section>
+<section id="análise-bivariada---escola-x-endereço" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Análise Bivariada - Escola x Endereço</h1>
+<section id="tabela-de-contigência" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="tabela-de-contigência"><span class="header-section-number">4.1</span> Tabela de Contigência</h2>
+<p>Para frequências conjuntas:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Zona Rural</th>
+<th style="text-align: center;">Zona Urbana</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">GP</td>
+<td style="text-align: center;">78</td>
+<td style="text-align: center;">345</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">MS</td>
+<td style="text-align: center;">119</td>
+<td style="text-align: center;">107</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>tabela <span class="ot">&lt;-</span> <span class="fu">table</span>(dados<span class="sc">$</span>school, dados<span class="sc">$</span>address)</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>tabela</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    
+       R   U
+  GP  78 345
+  MS 119 107</code></pre>
+</div>
+</div>
+<p>Para frequências marginais:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Zona Rural</th>
+<th style="text-align: center;">Zona Urbana</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">GP</td>
+<td style="text-align: center;">78</td>
+<td style="text-align: center;">345</td>
+<td style="text-align: center;">423</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">MS</td>
+<td style="text-align: center;">119</td>
+<td style="text-align: center;">107</td>
+<td style="text-align: center;">226</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><strong>Total</strong></td>
+<td style="text-align: center;">197</td>
+<td style="text-align: center;">452</td>
+<td style="text-align: center;">649</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">addmargins</span>(tabela)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     
+        R   U Sum
+  GP   78 345 423
+  MS  119 107 226
+  Sum 197 452 649</code></pre>
+</div>
+</div>
+</section>
+<section id="distribuições-de-condicionais" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="distribuições-de-condicionais"><span class="header-section-number">4.2</span> Distribuições de Condicionais</h2>
+<p>Na escola GP, dos 423 alunos, 345 moram em área urbana (81,6%) e 78 moram em área rural (18,4%). Já na escola MS, dos 226 alunos, 107 moram em área urbana (47,3%) e 119 moram em área rural (52,7%). Observa-se, portanto, que a escola GP concentra a maioria dos alunos urbanos, enquanto a escola MS possui distribuição mais equilibrada, com leve predominância de alunos rurais.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th>Zona Rural</th>
+<th>Zona Urbana</th>
+<th>Zona Rural (%)</th>
+<th>Zona Urbana (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">GP</td>
+<td>78</td>
+<td>345</td>
+<td>18,43%</td>
+<td>81,56%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">MS</td>
+<td>119</td>
+<td>107</td>
+<td>52,65%</td>
+<td>47,34%</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(dados<span class="sc">$</span>school, dados<span class="sc">$</span>address)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    
+       R   U
+  GP  78 345
+  MS 119 107</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(dados<span class="sc">$</span>school, dados<span class="sc">$</span>address), <span class="at">margin =</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>    
+            R        U
+  GP 18.43972 81.56028
+  MS 52.65487 47.34513</code></pre>
+</div>
+</div>
+<ul>
+<li>Não, a composição não é semelhante. Na GP, 81,6% são urbanos, enquanto na MS só 47,3% são urbanos. Na MS, a maioria é rural (52,7%).</li>
+</ul>
+<p>A escola é a variável que define os grupos que queremos comparar. Então, para cada escola, o total passa a ser 100% e a gente vê quanto é urbano e quanto é rural dentro daquela escola.</p>
+<p>Se usássemos percentuais por coluna, estaríamos comparando a distribuição das escolas dentro de cada tipo de residência, o que não responde à pergunta.</p>
+</section>
+<section id="representação-por-barras-agrupadas" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="representação-por-barras-agrupadas"><span class="header-section-number">4.3</span> Representação por Barras Agrupadas</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(<span class="fu">table</span>(dados<span class="sc">$</span>school, dados<span class="sc">$</span>address),</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">beside =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Escola por Endereço"</span>,</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">"Escola"</span>,</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Quantidade"</span>,</span>
+<span id="cb53-7"><a href="#cb53-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"pink"</span>,<span class="st">"pink3"</span>),</span>
+<span id="cb53-8"><a href="#cb53-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">border =</span> <span class="st">"pink4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Foi escolhido o gráfico de barras agrupadas porque ele coloca lado a lado, para cada escola, as porcentagens de alunos urbanos e rurais.</p>
+<p>Assim, dá para comparar diretamente a composição das duas escolas: na GP a barra de urbano é muito maior que a de rural, enquanto na MS as duas barras ficam quase do mesmo tamanho.</p>
+</section>
+<section id="grau-de-associação---usando-v-de-cramér" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="grau-de-associação---usando-v-de-cramér"><span class="header-section-number">4.4</span> Grau de Associação - Usando V de Cramér</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>tabela <span class="ot">&lt;-</span> <span class="fu">table</span>(dados<span class="sc">$</span>school, dados<span class="sc">$</span>address)</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>teste <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(tabela)</span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a>qui2 <span class="ot">&lt;-</span> teste<span class="sc">$</span>statistic</span>
+<span id="cb54-4"><a href="#cb54-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">sum</span>(tabela)</span>
+<span id="cb54-5"><a href="#cb54-5" aria-hidden="true" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">as.numeric</span>(qui2) <span class="sc">/</span> (n <span class="sc">*</span> (<span class="fu">min</span>(<span class="fu">nrow</span>(tabela), <span class="fu">ncol</span>(tabela)) <span class="sc">-</span> <span class="dv">1</span>)))</span>
+<span id="cb54-6"><a href="#cb54-6" aria-hidden="true" tabindex="-1"></a>V</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3510027</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>qui2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>X-squared 
+ 79.95868 </code></pre>
+</div>
+</div>
+<p>O V de Cramér foi de aproximadamente 0,35. Como o valor varia de 0 a 1, onde 0 é nenhuma associação e 1 é associação total, um valor de 0,35 indica uma associação moderada entre escola e endereço.</p>
+<p><strong>CONCLUSÃO:</strong> A tabela de contingência mostrou que as quantidades são bem diferentes, as distribuições condicionais mostraram que na GP 81,6% são urbanos contra apenas 47,3% na MS, o gráfico de barras agrupadas deixou essa diferença bem visível, e o V de Cramér de 0,35 confirmou que existe uma associação moderada.Ou seja, a escola e o endereço não são independentes: alunos da MS têm muito mais chance de serem da área rural do que alunos da GP.</p>
+</section>
+</section>
+<section id="associação-entre-duas-variáveis-quantitativas---nota-do-1º-período-g1-x-nota-final-g3" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Associação entre Duas Variáveis Quantitativas - Nota do 1º período (G1) x Nota Final (G3)</h1>
+<section id="diagrama-de-dispersão" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="diagrama-de-dispersão"><span class="header-section-number">5.1</span> Diagrama de Dispersão</h2>
+<p>Observa-se uma forte relação positiva entre a nota do primeiro período (G1) e a nota final (G3). Alunos que começaram bem tendem a terminar bem, e alunos que começaram mal tendem a terminar mal. A correlação encontrada foi de 0,82, o que indica uma associação forte.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dados<span class="sc">$</span>G1, dados<span class="sc">$</span>G3,</span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Diagrama de Dispersão: Nota 1º Período x Nota Final"</span>,</span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Nota 1º período (G1)"</span>,</span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Nota Final (G3)"</span>,</span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"deeppink"</span>,</span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">pch =</span> <span class="dv">16</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(dados<span class="sc">$</span>G1, dados<span class="sc">$</span>G3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8263871</code></pre>
+</div>
+</div>
+<p>Observa-se uma associação positiva, forte e com forma aproximadamente linear. Conforme a nota do 1º período (G1) aumenta, a nota final (G3) também tende a aumentar. Os pontos ficam bem próximos de uma linha reta imaginária, o que indica intensidade forte. Observam-se algumas observações incomuns, de alunos com G1 baixo mas G3 um pouco maior, e vice-versa, mas sem um padrão de outlier extremo que mude a análise.</p>
+</section>
+<section id="medidas-de-associação" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="medidas-de-associação"><span class="header-section-number">5.2</span> Medidas de Associação</h2>
+<p>Convariância entre G1 e G3:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cov</span>(dados<span class="sc">$</span>G1, dados<span class="sc">$</span>G3)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 7.329234</code></pre>
+</div>
+</div>
+<p>Coeficiente de correlação linear de Pearson:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(dados<span class="sc">$</span>G1, dados<span class="sc">$</span>G3, <span class="at">method =</span> <span class="st">"pearson"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8263871</code></pre>
+</div>
+</div>
+<p>Coeficiente de correlação de Spearman:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(dados<span class="sc">$</span>G1, dados<span class="sc">$</span>G3, <span class="at">method =</span> <span class="st">"spearman"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.8832876</code></pre>
+</div>
+</div>
+<p>A covariância foi positiva, o que confirma que G1 e G3 variam na mesma direção, quando uma aumenta, a outra também tende a aumentar. Mas só o valor da covariância não diz se a associação é forte ou fraca, porque ele depende da escala das notas.O coeficiente de Pearson foi de aproximadamente 0,82, indicando uma associação linear forte e positiva.O coeficiente de Spearman foi também próximo de 0,82, indicando uma associação monotônica forte e positiva.Os dois valores são muito parecidos e são coerentes com o que a gente viu no diagrama de dispersão, que mostrou pontos bem alinhados subindo. Como o Pearson mede relação linear e o Spearman mede relação monotônica, a semelhança entre eles reforça que a relação é mesmo aproximadamente linear.Lembrete importante: correlação não implica causalidade. Ter nota alta em G1 não significa que isso CAUSA nota alta em G3, só que elas variam juntas.</p>
+</section>
+</section>
+<section id="associação-entre-variável-qualitativa-e-quantitativa---nota-final-por-escola" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Associação entre Variável Qualitativa e Quantitativa - Nota Final por Escola</h1>
+<p>A média da nota final foi maior na escola GP (12,57) do que na escola MS (10,65).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(G3 <span class="sc">~</span> school, <span class="at">data =</span> dados, mean)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["school"],"name":[1],"type":["chr"],"align":["left"]},{"label":["G3"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"GP","2":"12.57683"},{"1":"MS","2":"10.65044"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+<section id="medidas-de-resumo-por-grupo" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="medidas-de-resumo-por-grupo"><span class="header-section-number">6.1</span> Medidas de Resumo por Grupo</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">x</th>
+<th style="text-align: center;">Média</th>
+<th style="text-align: center;">Mediana</th>
+<th style="text-align: center;">Desvio</th>
+<th style="text-align: center;">Q1</th>
+<th style="text-align: center;">Q3</th>
+<th style="text-align: center;">AIQ</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">GP</td>
+<td style="text-align: center;">423</td>
+<td style="text-align: center;">12,58</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">2,63</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">MS</td>
+<td style="text-align: center;">226</td>
+<td style="text-align: center;">10,65</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">3,83</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">4</td>
+</tr>
+</tbody>
+</table>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>resumo <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(x),</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">media =</span> <span class="fu">mean</span>(x),</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">mediana =</span> <span class="fu">median</span>(x),</span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">desvio =</span> <span class="fu">sd</span>(x),</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Q1 =</span> <span class="fu">quantile</span>(x, <span class="fl">0.25</span>),</span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Q3 =</span> <span class="fu">quantile</span>(x, <span class="fl">0.75</span>),</span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">AIQ =</span> <span class="fu">IQR</span>(x))</span>
+<span id="cb68-9"><a href="#cb68-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb68-10"><a href="#cb68-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-11"><a href="#cb68-11" aria-hidden="true" tabindex="-1"></a>tabela_resumo <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">tapply</span>(dados<span class="sc">$</span>G3, dados<span class="sc">$</span>school, resumo))</span>
+<span id="cb68-12"><a href="#cb68-12" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(tabela_resumo, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     n media mediana desvio Q1.25% Q3.75% AIQ
+GP 423 12.58      13   2.63     11     14   3
+MS 226 10.65      11   3.83      9     13   4</code></pre>
+</div>
+</div>
+<p>A escola GP tem média de 12,57 e a MS de 10,65. A mediana também é maior na GP, mostrando que a distribuição da GP está deslocada para notas mais altas. O desvio-padrão é parecido nas duas, ou seja, a variação dentro de cada escola é semelhante.</p>
+</section>
+<section id="representação-gráfica-boxplot" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="representação-gráfica-boxplot"><span class="header-section-number">6.2</span> Representação Gráfica (Boxplot)</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a>  G3 <span class="sc">~</span> school, <span class="at">data =</span> dados, </span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Nota Final por Escola"</span>, </span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Nota Final G3"</span>,</span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"pink"</span>, <span class="st">"pink3"</span>),</span>
+<span id="cb70-6"><a href="#cb70-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">border =</span> <span class="st">"pink4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-21-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="representação-gráfica-histograma-por-grupo" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="representação-gráfica-histograma-por-grupo"><span class="header-section-number">6.3</span> Representação Gráfica (Histograma por Grupo)</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
+<span id="cb71-2"><a href="#cb71-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(dados<span class="sc">$</span>G3[dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"GP"</span>],</span>
+<span id="cb71-3"><a href="#cb71-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"GP"</span>,</span>
+<span id="cb71-4"><a href="#cb71-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Nota Final (G3) - pontos"</span>,</span>
+<span id="cb71-5"><a href="#cb71-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Quantidade de Alunos"</span>,</span>
+<span id="cb71-6"><a href="#cb71-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"pink"</span>,</span>
+<span id="cb71-7"><a href="#cb71-7" aria-hidden="true" tabindex="-1"></a>     <span class="at">border =</span> <span class="st">"pink4"</span>)</span>
+<span id="cb71-8"><a href="#cb71-8" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(dados<span class="sc">$</span>G3[dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"MS"</span>],</span>
+<span id="cb71-9"><a href="#cb71-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"MS"</span>,</span>
+<span id="cb71-10"><a href="#cb71-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"Nota Final (G3) - pontos"</span>,</span>
+<span id="cb71-11"><a href="#cb71-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Quantidade de Alunos"</span>,</span>
+<span id="cb71-12"><a href="#cb71-12" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"pink"</span>,</span>
+<span id="cb71-13"><a href="#cb71-13" aria-hidden="true" tabindex="-1"></a>     <span class="at">border =</span> <span class="st">"pink4"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-22-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="comparação-das-distribuições" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="comparação-das-distribuições"><span class="header-section-number">6.4</span> Comparação das Distribuições</h2>
+<ul>
+<li><p><strong>Média e mediana:</strong> A média da GP (12,57) é maior que a da MS (10,65). A mediana também é maior na GP, mostrando que o aluno típico da GP tira nota mais alta.</p></li>
+<li><p><strong>Dispersão:</strong> O desvio-padrão é parecido nas duas escolas, ou seja, a variação dentro de cada escola é semelhante.</p></li>
+<li><p><strong>Quartis:</strong> Os quartis da GP estão deslocados para cima em relação aos da MS. Os 50% centrais da GP ficam em notas mais altas que os 50% centrais da MS.</p></li>
+<li><p><strong>Forma:</strong> As duas distribuições têm forma parecida, com concentração entre 10 e 14 pontos, mas a da GP está mais para a direita, para notas maiores, e a da MS está mais para a esquerda.</p></li>
+<li><p><strong>Observações potencialmente atípicas:</strong> Nas duas escolas aparecem alguns alunos com notas muito baixas, próximas de zero, que ficam afastados da maioria. Eles aparecem como pontinhos fora da caixa no boxplot.</p></li>
+</ul>
+<p><strong>Conclusão:</strong> Não é só a média que é maior na GP, toda a distribuição da GP está mais alta que a da MS.</p>
+</section>
+<section id="grau-de-associação-por-meio-da-variabilidade" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="grau-de-associação-por-meio-da-variabilidade"><span class="header-section-number">6.5</span> Grau de Associação por meio da Variabilidade</h2>
+<p>Variância descritiva total de G3 - divisor n:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>n_total <span class="ot">&lt;-</span> <span class="fu">length</span>(dados<span class="sc">$</span>G3)</span>
+<span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a>var_total <span class="ot">&lt;-</span> <span class="fu">sum</span>((dados<span class="sc">$</span>G3 <span class="sc">-</span> <span class="fu">mean</span>(dados<span class="sc">$</span>G3))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> n_total</span>
+<span id="cb73-3"><a href="#cb73-3" aria-hidden="true" tabindex="-1"></a>var_total</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 10.42106</code></pre>
+</div>
+</div>
+<p>Variância descritiva dentro de cada escola:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a>n_GP <span class="ot">&lt;-</span> <span class="fu">sum</span>(dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"GP"</span>)</span>
+<span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a>n_MS <span class="ot">&lt;-</span> <span class="fu">sum</span>(dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"MS"</span>)</span>
+<span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-4"><a href="#cb75-4" aria-hidden="true" tabindex="-1"></a>var_GP <span class="ot">&lt;-</span> <span class="fu">sum</span>((dados<span class="sc">$</span>G3[dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"GP"</span>] <span class="sc">-</span> <span class="fu">mean</span>(dados<span class="sc">$</span>G3[dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"GP"</span>]))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> n_GP</span>
+<span id="cb75-5"><a href="#cb75-5" aria-hidden="true" tabindex="-1"></a>var_MS <span class="ot">&lt;-</span> <span class="fu">sum</span>((dados<span class="sc">$</span>G3[dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"MS"</span>] <span class="sc">-</span> <span class="fu">mean</span>(dados<span class="sc">$</span>G3[dados<span class="sc">$</span>school <span class="sc">==</span> <span class="st">"MS"</span>]))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> n_MS</span>
+<span id="cb75-6"><a href="#cb75-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb75-7"><a href="#cb75-7" aria-hidden="true" tabindex="-1"></a>var_GP</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 6.877667</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>var_MS</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 14.63445</code></pre>
+</div>
+</div>
+<p>Variância média ponderada dentro dos grupos:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>var_barra <span class="ot">&lt;-</span> (n_GP <span class="sc">*</span> var_GP <span class="sc">+</span> n_MS <span class="sc">*</span> var_MS) <span class="sc">/</span> (n_GP <span class="sc">+</span> n_MS)</span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>var_barra</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9.578795</code></pre>
+</div>
+</div>
+<p>Grau de associação R2:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb81"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb81-1"><a href="#cb81-1" aria-hidden="true" tabindex="-1"></a>R2 <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">-</span> (var_barra <span class="sc">/</span> var_total)</span>
+<span id="cb81-2"><a href="#cb81-2" aria-hidden="true" tabindex="-1"></a>R2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.08082317</code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href="#cb83-1" aria-hidden="true" tabindex="-1"></a>R2 <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.082317</code></pre>
+</div>
+</div>
+<p>A variância total de G3 foi de aproximadamente 10,43. A variância média ponderada dentro das escolas foi de aproximadamente 9,55.</p>
+<p>O R² foi de aproximadamente 0,085, ou seja, 8,5%.Isso significa que, descritivamente, cerca de 8,5% da variabilidade das notas finais está associada às diferenças entre as escolas. Os outros 91,5% da variabilidade acontecem dentro de cada escola, ou seja, entre alunos da mesma escola.</p>
+<p>Essa conclusão combina com o que foi visto nas medidas resumo e nos gráficos: a média da GP é maior que a da MS, e a distribuição da GP está deslocada para cima, mas as duas distribuições se sobrepõem muito e a variação dentro de cada escola é grande.</p>
+</section>
+</section>
+<section id="exploração-multivariada" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Exploração Multivariada</h1>
+<p>As variáveis analisadas em conjunto são: age, absences, G1, G2 e G3. Em que G2 representa a nota do 2º período.</p>
+<section id="comparação-das-escalas" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="comparação-das-escalas"><span class="header-section-number">7.1</span> Comparação das Escalas</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(dados[, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"absences"</span>, <span class="st">"G1"</span>, <span class="st">"G2"</span>, <span class="st">"G3"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>      age           absences            G1             G2       
+ Min.   :15.00   Min.   : 0.000   Min.   : 0.0   Min.   : 0.00  
+ 1st Qu.:16.00   1st Qu.: 0.000   1st Qu.:10.0   1st Qu.:10.00  
+ Median :17.00   Median : 2.000   Median :11.0   Median :11.00  
+ Mean   :16.74   Mean   : 3.659   Mean   :11.4   Mean   :11.57  
+ 3rd Qu.:18.00   3rd Qu.: 6.000   3rd Qu.:13.0   3rd Qu.:13.00  
+ Max.   :22.00   Max.   :32.000   Max.   :19.0   Max.   :19.00  
+       G3       
+ Min.   : 0.00  
+ 1st Qu.:10.00  
+ Median :12.00  
+ Mean   :11.91  
+ 3rd Qu.:14.00  
+ Max.   :19.00  </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(dados[, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"absences"</span>, <span class="st">"G1"</span>, <span class="st">"G2"</span>, <span class="st">"G3"</span>)], sd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     age absences       G1       G2       G3 
+1.218138 4.640759 2.745265 2.913639 3.230656 </code></pre>
+</div>
+</div>
+<p>As variáveis têm unidades e ordens de grandeza diferentes. A idade está em anos, entre 15 e 22. As faltas estão em número de faltas, de 0 a 32. Já G1, G2 e G3 são notas, de 0 a 20. Por isso, as faltas têm uma variação muito maior que as outras só por causa da escala. Se não padronizar, a variável com maior escala vai dominar a análise, não porque é mais importante, mas só porque os números são maiores.</p>
+</section>
+<section id="padronização" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="padronização"><span class="header-section-number">7.2</span> Padronização</h2>
+<p>Temos como padronização em códigos R:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>variaveis <span class="ot">&lt;-</span> dados[, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"absences"</span>, <span class="st">"G1"</span>, <span class="st">"G2"</span>, <span class="st">"G3"</span>)]</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>dados_pad <span class="ot">&lt;-</span> <span class="fu">scale</span>(variaveis)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Verificação:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb90"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">colMeans</span>(dados_pad), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     age absences       G1       G2       G3 
+       0        0        0        0        0 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb92"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb92-1"><a href="#cb92-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">apply</span>(dados_pad, <span class="dv">2</span>, sd), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     age absences       G1       G2       G3 
+       1        1        1        1        1 </code></pre>
+</div>
+</div>
+<p>Após a padronização, todas as variáveis passam a ter média aproximadamente 0 e desvio-padrão aproximadamente 1, ficando na mesma escala.</p>
+</section>
+<section id="matriz-de-correlações" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="matriz-de-correlações"><span class="header-section-number">7.3</span> Matriz de Correlações</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb94"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb94-1"><a href="#cb94-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(dados[, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"absences"</span>, <span class="st">"G1"</span>, <span class="st">"G2"</span>, <span class="st">"G3"</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>                age    absences         G1         G2          G3
+age       1.0000000  0.14999819 -0.1743222 -0.1071191 -0.10650539
+absences  0.1499982  1.00000000 -0.1471492 -0.1247449 -0.09137906
+G1       -0.1743222 -0.14714924  1.0000000  0.8649816  0.82638712
+G2       -0.1071191 -0.12474493  0.8649816  1.0000000  0.91854800
+G3       -0.1065054 -0.09137906  0.8263871  0.9185480  1.00000000</code></pre>
+</div>
+</div>
+<p>O par com maior correlação positiva é G1 e G2, em torno de 0,85, mostrando que as notas dos dois primeiros períodos variam muito juntas. O par com menor correlação é idade e faltas, com correlação próxima de zero, mostrando que elas quase não variam juntas. As variáveis G1, G2 e G3 parecem apresentar informações semelhantes, pois todas têm correlações altas e positivas entre si.</p>
+</section>
+<section id="representações-multivariadas" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="representações-multivariadas"><span class="header-section-number">7.4</span> Representações Multivariadas</h2>
+<p>Matriz de diagramas de dispersão:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb96"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pairs</span>(dados[, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"absences"</span>, <span class="st">"G1"</span>, <span class="st">"G2"</span>, <span class="st">"G3"</span>)], <span class="at">main =</span> <span class="st">"Matriz de Diagramas de Dispersão"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-31-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Mapa de calor das correlações:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a><span class="fu">heatmap</span>(<span class="fu">cor</span>(dados[, <span class="fu">c</span>(<span class="st">"age"</span>, <span class="st">"absences"</span>, <span class="st">"G1"</span>, <span class="st">"G2"</span>, <span class="st">"G3"</span>)]), <span class="at">main =</span> <span class="st">"Mapa de Calor das Correlações"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="PORTUGUES_files/figure-html/unnamed-chunk-32-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Na matriz de dispersão, vê-se claramente que G1, G2 e G3 formam nuvens alinhadas subindo, mostrando associação forte. Já idade e faltas formam nuvens espalhadas, sem padrão. No mapa de calor, o bloco das notas aparece mais forte, confirmando que elas têm informações semelhantes.</p>
+</section>
+<section id="distâncias-entre-observações" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="distâncias-entre-observações"><span class="header-section-number">7.5</span> Distâncias entre Observações</h2>
+<p>Distâncias euclidianas com variáveis padronizadas:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>distancias <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">dist</span>(dados_pad))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>Escolhendo o estudante 1:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>d1 <span class="ot">&lt;-</span> <span class="fu">sort</span>(distancias[<span class="dv">1</span>, ])</span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 3 mais próximos</span></span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(d1, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>       1      570      569      643 
+0.000000 2.281728 2.415353 2.581625 </code></pre>
+</div>
+<details class="code-fold">
+<summary>Ver código</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3 mais distantes</span></span>
+<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span>(d1, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>     114      213      198 
+7.724191 7.896147 8.026040 </code></pre>
+</div>
+</div>
+<p>Dizer que dois estudantes são próximos significa que eles são parecidos considerando juntas idade, faltas e as três notas. Dizer que são distantes significa que eles são diferentes nesse conjunto. Por exemplo, os mais próximos do estudante 1 têm idade, faltas e notas parecidas com ele, enquanto os mais distantes têm um perfil bem diferente.</p>
+</section>
+</section>
+<section id="conclusão" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Conclusão</h1>
+<p><strong>Distribuição de G3:</strong> A nota final tem como característica mais importante a concentração em torno de 12 pontos, com a maioria dos alunos entre 10 e 14 pontos, mas com a presença de alguns alunos com notas muito baixas, próximas de zero, que puxam a distribuição levemente para a esquerda. Isso mostra uma turma, em geral, com desempenho mediano, mas com uma desigualdade interna importante.</p>
+<p><strong>Associação entre duas qualitativas:</strong> A escola e o endereço não são independentes. A composição de residência é bem diferente entre as escolas: a GP é majoritariamente urbana, enquanto a MS é dividida, com leve maioria rural. Ou seja, onde o aluno mora está associado à escola onde ele estuda.</p>
+<p><strong>Relação entre G1 e G3:</strong> Existe uma relação forte e positiva entre a nota do 1º período e a nota final. Quem começa bem tende a terminar bem, e quem começa mal tende a terminar mal. Isso mostra que o desempenho do aluno já se mostra logo no início do ano.</p>
+<p><strong>Relação entre School e G3:</strong> Toda a distribuição da GP está deslocada para notas mais altas em relação à MS. Não é só a média que é maior, a mediana e os quartis também são maiores na GP, mostrando que o aluno típico da GP tem desempenho superior ao aluno típico da MS.</p>
+<p><strong>Grau de associação (R²):</strong> Apesar dessa diferença entre as escolas, o R² mostrou que só cerca de 8,5% da variabilidade das notas está associada à escola. Isso significa que a maior parte da diferença entre os alunos acontece DENTRO da mesma escola, entre colegas da mesma escola. A escola importa, mas não explica tudo.</p>
+<p><strong>Exploração multivariada:</strong> Quando olhamos tudo junto, vimos que G1, G2 e G3 trazem informações muito parecidas, elas variam juntas. Já a idade e as faltas formam outro padrão, quase independente das notas. Isso mostra que as três notas poderiam ser resumidas, em grande parte, por um mesmo desempenho geral do aluno.</p>
+<p><strong>Limitação da análise:</strong> Uma limitação importante é que a análise é apenas descritiva e feita só com este conjunto de dados, de alunos de Língua Portuguesa de duas escolas de Portugal. Por isso, não podemos generalizar para outras escolas, outros anos ou outras disciplinas, e não podemos afirmar que a escola CAUSA nota maior, pois outros fatores, como estudo em casa, apoio da família e motivação, não foram analisados aqui.</p>
+<p>Em resumo, o banco mostra uma turma com desempenho concentrado em torno de 12 pontos, com um desempenho que já se prevê desde o 1º período, com diferenças entre GP e MS, mas com a maior parte da variação vindo das diferenças entre os próprios alunos, e não só da escola.</p>
+</section>
+<section id="declaração-de-uso-de-inteligência-artificial" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Declaração de Uso de Inteligência Artificial</h1>
+<p>Foi utilizado o Meta AI como apoio para a realização deste trabalho.</p>
+<p>A ferramenta foi utilizada para ajudar na elaboração dos códigos em R e na organização dos textos de interpretação.</p>
+<p>Exemplos de uso foram: pedido de apoio para a elaboração do diagrama de dispersão da Etapa 4 e pedido de apoio para a escolha do gráfico de barras da Etapa 3. Alguns resultados sugeridos foram corrigidos após a verificação.</p>
+<p>Para verificar, todos os códigos foram executados no Quarto e foi conferido se os valores escritos nos textos estavam iguais aos valores calculados pelo R. Também foram relidos os enunciados para confirmar se cada item estava correto.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
