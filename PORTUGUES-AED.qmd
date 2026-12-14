@@ -1,0 +1,545 @@
+---
+title: "Análise Exploratória de Dados"
+subtitle: "Desempenho em Língua Portuguesa"
+author: "Lais Lauren, Luana Trindade e Lucas Almeida"
+format:
+  html:
+    embed-resources: true
+    theme: pulse
+    toc: true
+    toc-location: right
+    toc-title: "Neste trabalho"
+    number-sections: true
+    code-fold: true
+    code-summary: "Ver código"
+    df-print: paged
+    title-block-banner: true
+    title-block-banner-color: "#EC407A"
+    include-in-header:
+      text: |
+        <style>
+        .quarto-title-banner {
+          background-color: #EC407A !important;
+        }
+        .quarto-title-banner h1,
+        .quarto-title-banner .subtitle,
+        .quarto-title-banner .quarto-title-meta,
+        .quarto-title-banner .quarto-title-meta-heading,
+        .quarto-title-banner .quarto-title-meta-contents {
+          color: white !important;
+        }
+        </style>
+editor: visual
+---
+
+# Introdução
+
+Este trabalho tem como objetivo analisar o desempenho dos alunos em Língua Portuguesa, a partir do banco de dados student-por.csv. Serão realizadas análises descritivas univariadas e bivariadas, análise de regressão e análise de componentes principais (PCA), buscando identificar os principais fatores associados à nota final (G3).
+
+# Conhecimento e Organização dos Dados
+
+Antes de iniciar a análise, foi iniciado a busca para compreender o banco de dados utilizado. O arquivo é o student-por.csv, com 649 alunos e 33 variáveis sobre perfil, rotina e notas em Língua Portuguesa. Inicialmente, foi feita uma análise geral do banco, verificando o tamanho, o nome das colunas e a existência de dados faltantes.
+
+```{r}
+dados <- read.table("student-por.csv", sep=";", header=TRUE)
+
+dim(dados) 
+nrow(dados) 
+ncol(dados) 
+names(dados) 
+sum(is.na(dados))
+```
+
+## Estrutura do Banco
+
+Na estrutura, o R mostrou que são 649 linhas e 33 colunas, sem nenhum valor faltante, o que facilitou o trabalho. As colunas misturam informações da escola, da família e do próprio aluno, como idade, sexo, endereço, escolaridade dos pais, tempo de estudo, faltas e as notas G1, G2 e G3. A variável mais importante para o estudo é a G3, que corresponde à nota final.
+
+## Classificação das Variáveis
+
+Em seguida, foram separadas as variáveis em dois tipos para organizar melhor a análise. As qualitativas são as de categoria, como escola, sexo, endereço, entre outras. Já as quantitativas são as numéricas, como idade, escolaridade dos pais, tempo de deslocamento, tempo de estudo, reprovações, faltas e as notas. Essa divisão ajudou a escolher o tipo adequado de gráfico e resumo para cada uma.
+
+| Variável | Significado        | Classificação         | Escala   |
+|:---------|--------------------|-----------------------|----------|
+| School   | Escola Frequentada | Qualitativa Nominal   | GP ou MS |
+| Sex      | Sexo do Estudante  | Qualitativa Nominal   | F ou M   |
+| Address  | Tipo de Endereço   | Qualitativa Nominal   | U ou R   |
+| Age      | Idade de Estudante | Quantitativa Discreta | Anos     |
+| Absences | Número de Faltas   | Quantitativa Discreta | Faltas   |
+| G1       | Nota de 1º Período | Quantitativa Discreta | 0 a 20   |
+| G3       | Nota Final         | Quantitativa Discreta | 0 a 20   |
+
+## Qualidade dos Dados
+
+Valores ausentes (computados):
+
+```{r}
+colSums(is.na(dados))
+sum(is.na(dados))
+```
+
+Valores aparentemente impossíveis - intervalos (computados):
+
+```{r}
+summary(dados$age)
+summary(dados$absences)
+summary(dados$G1)
+summary(dados$G2)
+summary(dados$G3)
+```
+
+Valores inconsistentes - Ex.: idade fora de 15 a 22, notas fora de 0 a 20 e faltas negativas (computados):
+
+```{r}
+sum(dados$age < 15 | dados$age > 22)
+sum(dados$G1 < 0 | dados$G1 > 20)
+sum(dados$G2 < 0 | dados$G2 > 20)
+sum(dados$G3 < 0 | dados$G3 > 20)
+sum(dados$absences < 0)
+```
+
+Categorias - possíveis problemas de codificação (computados):
+
+```{r}
+table(dados$school)
+table(dados$sex)
+table(dados$address)
+```
+
+- **Valores ausentes:** Foi verificada a existência de valores ausentes em todas as variáveis e nenhum valor ausente foi encontrado.
+
+- **Valores aparentemente impossíveis:** Todas as variáveis estão dentro dos intervalos esperados. A idade varia entre 15 e 22 anos, as notas G1, G2 e G3 variam entre 0 e 20 pontos, e as faltas variam entre 0 e 32, sem valores negativos ou acima do máximo possível.
+
+- **Valores inconsistentes:** Não foram encontradas inconsistências. Não há idades impossíveis, notas fora de 0 a 20, nem faltas negativas.
+
+- **Categorias com possíveis problemas de codificação:** As variáveis qualitativas apresentam apenas as categorias esperadas, sem erros de digitação ou categorias estranhas. Escola tem apenas GP e MS, sexo tem apenas F e M, e endereço tem apenas R e U.
+
+*Nenhuma alteração ou exclusão de observação foi realizada, pois não foi encontrado nenhum problema que justificasse modificar o banco.*
+
+# Análise Exploratória Univariada
+
+A variável analisada é a G3, correspondente à nota final do estudante em Língua Portuguesa.
+
+## Distribuição de Frequências
+
+```{r}
+freq_abs <- table(dados$G3)
+freq_rel <- prop.table(freq_abs)
+freq_perc <- freq_rel * 100
+
+tabela_G3 <- data.frame(
+  Nota = as.numeric(names(freq_abs)),
+  Frequencia_Absoluta = as.vector(freq_abs),
+  Frequencia_Relativa = round(as.vector(freq_rel), 4),
+  Frequencia_Percentual = round(as.vector(freq_perc), 2)
+)
+tabela_G3
+```
+
+A tabela apresenta, para cada nota final, a quantidade de alunos que obteve aquela nota (frequência absoluta), a proporção (frequência relativa) e a porcentagem (frequência percentual).
+
+## Medidas de Resumo
+
+```{r}
+media <- mean(dados$G3)
+mediana <- median(dados$G3)
+q1 <- quantile(dados$G3, 0.25)
+q3 <- quantile(dados$G3, 0.75)
+desvio <- sd(dados$G3)
+aiq <- IQR(dados$G3)
+minimo <- min(dados$G3)
+maximo <- max(dados$G3)
+cv <- (desvio / media) * 100
+
+medidas <- data.frame(
+  Medida = c("Média (x̄)", "Mediana (Md)", "1º Quartil (Q1)", "3º Quartil (Q3)", "Desvio-padrão (s)", "Amplitude Interquartil (AIQ)", "Mínimo", "Máximo", "Coeficiente de Variação (CV)"),
+  Valor = round(c(media, mediana, q1, q3, desvio, aiq, minimo, maximo, cv), 2)
+)
+medidas
+```
+
+A nota final média foi de aproximadamente 11,91, com mediana de 12, indicando que metade dos alunos tirou 12 ou mais. O desvio-padrão foi de cerca de 3,23, mostrando uma variação moderada nas notas.
+
+## Histograma - Variável G3
+
+O histograma mostra como as notas finais se distribuem. Observa-se que a maioria dos alunos concentra-se entre 10 e 14 pontos, com poucos alunos com notas muito baixas ou muito altas.
+
+```{r}
+hist(dados$G3,
+     main = "Histograma da Nota Final (G3)",
+     xlab = "Nota Final (G3) - pontos",
+     ylab = "Quantidade de Alunos",
+     col = "pink",
+     border = "pink4")
+```
+
+## Boxplot - Variável G3
+
+O boxplot mostra a mediana em torno de 12 pontos, com a maior parte das notas entre o primeiro e o terceiro quartil. Observam-se alguns valores baixos, considerados valores atípicos, que representam alunos com notas muito abaixo da maioria.
+
+```{r}
+boxplot(dados$G3,
+        main = "Boxplot da Nota Final (G3)",
+        ylab = "Nota Final (G3) - pontos",
+        col = "pink",
+        border = "pink4")
+```
+
+**Interpretação:**
+
+A distribuição da nota final (G3) apresenta posição central em torno de 12 pontos, tanto pela média de 11,91 quanto pela mediana de 12. Isso indica que o aluno típico da amostra obteve uma nota em torno de 12 pontos em Língua Portuguesa.
+
+Quanto à dispersão, o desvio-padrão foi de aproximadamente 3,23 pontos e o coeficiente de variação de cerca de 27,1%, indicando uma variação moderada das notas em torno da média. A amplitude interquartil foi de cerca de 4 pontos, mostrando que os 50% centrais dos alunos obtiveram notas entre aproximadamente 10 e 14 pontos.
+
+A comparação entre a média (11,91) e a mediana (12) mostra valores muito próximos, o que sugere uma distribuição aproximadamente simétrica, sem uma assimetria muito forte. A leve diferença, com média um pouco abaixo da mediana, indica uma leve assimetria à esquerda, influenciada por algumas notas muito baixas.
+
+Em relação à forma da distribuição, observada no histograma, as notas concentram-se entre 10 e 14 pontos, com uma forma próxima de um sino, mas com uma cauda à esquerda. No boxplot, observa-se a presença de algumas observações potencialmente atípicas, correspondentes a alunos com notas iguais a 0 ou muito próximas de zero, bem abaixo da maioria da turma.
+
+Por fim, como a distribuição não apresenta assimetria forte e a média e a mediana são semelhantes, ambas as medidas são adequadas para resumir a posição central. Entretanto, por conta dos valores atípicos baixos, a mediana é um pouco mais robusta para representar o aluno típico, enquanto o desvio-padrão deve ser interpretado com cuidado, pois ele é influenciado por esses valores extremos.
+
+# Análise Bivariada - Escola x Endereço
+
+## Tabela de Contigência
+
+Para frequências conjuntas:
+
+|     | Zona Rural | Zona Urbana |
+|:---:|:----------:|:-----------:|
+| GP  |     78     |     345     |
+| MS  |    119     |     107     |
+
+```{r}
+tabela <- table(dados$school, dados$address)
+tabela
+```
+
+Para frequências marginais:
+
+|           | Zona Rural | Zona Urbana | Total |
+|:---------:|:----------:|:-----------:|:-----:|
+|    GP     |     78     |     345     |  423  |
+|    MS     |    119     |     107     |  226  |
+| **Total** |    197     |     452     |  649  |
+
+```{r}
+addmargins(tabela)
+```
+
+## Distribuições de Condicionais
+
+Na escola GP, dos 423 alunos, 345 moram em área urbana (81,6%) e 78 moram em área rural (18,4%). Já na escola MS, dos 226 alunos, 107 moram em área urbana (47,3%) e 119 moram em área rural (52,7%). Observa-se, portanto, que a escola GP concentra a maioria dos alunos urbanos, enquanto a escola MS possui distribuição mais equilibrada, com leve predominância de alunos rurais.
+
+|     | Zona Rural | Zona Urbana | Zona Rural (%) | Zona Urbana (%) |
+|:---:|------------|-------------|----------------|-----------------|
+| GP  | 78         | 345         | 18,43%         | 81,56%          |
+| MS  | 119        | 107         | 52,65%         | 47,34%          |
+
+```{r}
+table(dados$school, dados$address)
+prop.table(table(dados$school, dados$address), margin = 1) * 100
+```
+
+- Não, a composição não é semelhante. Na GP, 81,6% são urbanos, enquanto na MS só 47,3% são urbanos. Na MS, a maioria é rural (52,7%).
+
+A escola é a variável que define os grupos que queremos comparar. Então, para cada escola, o total passa a ser 100% e a gente vê quanto é urbano e quanto é rural dentro daquela escola.
+
+Se usássemos percentuais por coluna, estaríamos comparando a distribuição das escolas dentro de cada tipo de residência, o que não responde à pergunta.
+
+## Representação por Barras Agrupadas
+
+```{r}
+barplot(table(dados$school, dados$address),
+        beside = TRUE,
+        legend = TRUE,
+        main = "Escola por Endereço",
+        xlab = "Escola",
+        ylab = "Quantidade",
+        col = c("pink","pink3"),
+        border = "pink4")
+
+```
+
+Foi escolhido o gráfico de barras agrupadas porque ele coloca lado a lado, para cada escola, as porcentagens de alunos urbanos e rurais.
+
+Assim, dá para comparar diretamente a composição das duas escolas: na GP a barra de urbano é muito maior que a de rural, enquanto na MS as duas barras ficam quase do mesmo tamanho.
+
+## Grau de Associação - Usando V de Cramér
+
+```{r}
+tabela <- table(dados$school, dados$address)
+teste <- chisq.test(tabela)
+qui2 <- teste$statistic
+n <- sum(tabela)
+V <- sqrt(as.numeric(qui2) / (n * (min(nrow(tabela), ncol(tabela)) - 1)))
+V
+qui2
+```
+
+O V de Cramér foi de aproximadamente 0,35. Como o valor varia de 0 a 1, onde 0 é nenhuma associação e 1 é associação total, um valor de 0,35 indica uma associação moderada entre escola e endereço.
+
+**CONCLUSÃO:** A tabela de contingência mostrou que as quantidades são bem diferentes, as distribuições condicionais mostraram que na GP 81,6% são urbanos contra apenas 47,3% na MS, o gráfico de barras agrupadas deixou essa diferença bem visível, e o V de Cramér de 0,35 confirmou que existe uma associação moderada.Ou seja, a escola e o endereço não são independentes: alunos da MS têm muito mais chance de serem da área rural do que alunos da GP.
+
+# Associação entre Duas Variáveis Quantitativas - Nota do 1º período (G1) x Nota Final (G3)
+
+## Diagrama de Dispersão
+
+Observa-se uma forte relação positiva entre a nota do primeiro período (G1) e a nota final (G3). Alunos que começaram bem tendem a terminar bem, e alunos que começaram mal tendem a terminar mal. A correlação encontrada foi de 0,82, o que indica uma associação forte.
+
+```{r}
+plot(dados$G1, dados$G3,
+     main = "Diagrama de Dispersão: Nota 1º Período x Nota Final",
+     xlab = "Nota 1º período (G1)",
+     ylab = "Nota Final (G3)",
+     col = "deeppink",
+     pch = 16)
+
+cor(dados$G1, dados$G3)
+```
+
+Observa-se uma associação positiva, forte e com forma aproximadamente linear. Conforme a nota do 1º período (G1) aumenta, a nota final (G3) também tende a aumentar. Os pontos ficam bem próximos de uma linha reta imaginária, o que indica intensidade forte. Observam-se algumas observações incomuns, de alunos com G1 baixo mas G3 um pouco maior, e vice-versa, mas sem um padrão de outlier extremo que mude a análise.
+
+## Medidas de Associação
+
+Convariância entre G1 e G3:
+
+```{r}
+cov(dados$G1, dados$G3)
+```
+
+Coeficiente de correlação linear de Pearson:
+
+```{r}
+cor(dados$G1, dados$G3, method = "pearson")
+```
+
+Coeficiente de correlação de Spearman:
+
+```{r}
+cor(dados$G1, dados$G3, method = "spearman")
+```
+
+A covariância foi positiva, o que confirma que G1 e G3 variam na mesma direção, quando uma aumenta, a outra também tende a aumentar. Mas só o valor da covariância não diz se a associação é forte ou fraca, porque ele depende da escala das notas.O coeficiente de Pearson foi de aproximadamente 0,82, indicando uma associação linear forte e positiva.O coeficiente de Spearman foi também próximo de 0,82, indicando uma associação monotônica forte e positiva.Os dois valores são muito parecidos e são coerentes com o que a gente viu no diagrama de dispersão, que mostrou pontos bem alinhados subindo. Como o Pearson mede relação linear e o Spearman mede relação monotônica, a semelhança entre eles reforça que a relação é mesmo aproximadamente linear.Lembrete importante: correlação não implica causalidade. Ter nota alta em G1 não significa que isso CAUSA nota alta em G3, só que elas variam juntas.
+
+# Associação entre Variável Qualitativa e Quantitativa - Nota Final por Escola
+
+A média da nota final foi maior na escola GP (12,57) do que na escola MS (10,65).
+
+```{r}
+aggregate(G3 ~ school, data = dados, mean)
+```
+
+## Medidas de Resumo por Grupo
+
+|     |  x  | Média | Mediana | Desvio | Q1  | Q3  | AIQ |
+|:---:|:---:|:-----:|:-------:|:------:|:---:|:---:|:---:|
+| GP  | 423 | 12,58 |   13    |  2,63  | 11  | 14  |  3  |
+| MS  | 226 | 10,65 |   11    |  3,83  |  9  | 13  |  4  |
+
+```{r}
+resumo <- function(x) {
+  c(n = length(x),
+    media = mean(x),
+    mediana = median(x),
+    desvio = sd(x),
+    Q1 = quantile(x, 0.25),
+    Q3 = quantile(x, 0.75),
+    AIQ = IQR(x))
+}
+
+tabela_resumo <- do.call(rbind, tapply(dados$G3, dados$school, resumo))
+round(tabela_resumo, 2)
+```
+
+A escola GP tem média de 12,57 e a MS de 10,65. A mediana também é maior na GP, mostrando que a distribuição da GP está deslocada para notas mais altas. O desvio-padrão é parecido nas duas, ou seja, a variação dentro de cada escola é semelhante.
+
+## Representação Gráfica (Boxplot)
+
+```{r}
+boxplot(
+  G3 ~ school, data = dados, 
+  main = "Nota Final por Escola", 
+  ylab = "Nota Final G3",
+  col = c("pink", "pink3"),
+  border = "pink4")
+
+```
+
+## Representação Gráfica (Histograma por Grupo)
+
+```{r}
+par(mfrow = c(1, 2))
+hist(dados$G3[dados$school == "GP"],
+     main = "GP",
+     xlab = "Nota Final (G3) - pontos",
+     ylab = "Quantidade de Alunos",
+     col = "pink",
+     border = "pink4")
+hist(dados$G3[dados$school == "MS"],
+     main = "MS",
+     xlab = "Nota Final (G3) - pontos",
+     ylab = "Quantidade de Alunos",
+     col = "pink",
+     border = "pink4")
+par(mfrow = c(1, 1))
+```
+
+## Comparação das Distribuições
+
+- **Média e mediana:** A média da GP (12,57) é maior que a da MS (10,65). A mediana também é maior na GP, mostrando que o aluno típico da GP tira nota mais alta.
+
+- **Dispersão:** O desvio-padrão é parecido nas duas escolas, ou seja, a variação dentro de cada escola é semelhante.
+
+- **Quartis:** Os quartis da GP estão deslocados para cima em relação aos da MS. Os 50% centrais da GP ficam em notas mais altas que os 50% centrais da MS.
+
+- **Forma:** As duas distribuições têm forma parecida, com concentração entre 10 e 14 pontos, mas a da GP está mais para a direita, para notas maiores, e a da MS está mais para a esquerda.
+
+- **Observações potencialmente atípicas:** Nas duas escolas aparecem alguns alunos com notas muito baixas, próximas de zero, que ficam afastados da maioria. Eles aparecem como pontinhos fora da caixa no boxplot.
+
+**Conclusão:** Não é só a média que é maior na GP, toda a distribuição da GP está mais alta que a da MS.
+
+## Grau de Associação por meio da Variabilidade
+
+Variância descritiva total de G3 - divisor n:
+
+```{r}
+n_total <- length(dados$G3)
+var_total <- sum((dados$G3 - mean(dados$G3))^2) / n_total
+var_total
+```
+
+Variância descritiva dentro de cada escola:
+
+```{r}
+n_GP <- sum(dados$school == "GP")
+n_MS <- sum(dados$school == "MS")
+
+var_GP <- sum((dados$G3[dados$school == "GP"] - mean(dados$G3[dados$school == "GP"]))^2) / n_GP
+var_MS <- sum((dados$G3[dados$school == "MS"] - mean(dados$G3[dados$school == "MS"]))^2) / n_MS
+
+var_GP
+var_MS
+```
+
+Variância média ponderada dentro dos grupos:
+
+```{r}
+var_barra <- (n_GP * var_GP + n_MS * var_MS) / (n_GP + n_MS)
+var_barra
+```
+
+Grau de associação R2:
+
+```{r}
+R2 <- 1 - (var_barra / var_total)
+R2
+R2 * 100
+```
+
+A variância total de G3 foi de aproximadamente 10,43. A variância média ponderada dentro das escolas foi de aproximadamente 9,55.
+
+O R² foi de aproximadamente 0,085, ou seja, 8,5%.Isso significa que, descritivamente, cerca de 8,5% da variabilidade das notas finais está associada às diferenças entre as escolas. Os outros 91,5% da variabilidade acontecem dentro de cada escola, ou seja, entre alunos da mesma escola.
+
+Essa conclusão combina com o que foi visto nas medidas resumo e nos gráficos: a média da GP é maior que a da MS, e a distribuição da GP está deslocada para cima, mas as duas distribuições se sobrepõem muito e a variação dentro de cada escola é grande.
+
+# Exploração Multivariada
+
+As variáveis analisadas em conjunto são: age, absences, G1, G2 e G3. Em que G2 representa a nota do 2º período.
+
+## Comparação das Escalas
+
+```{r}
+summary(dados[, c("age", "absences", "G1", "G2", "G3")])
+sapply(dados[, c("age", "absences", "G1", "G2", "G3")], sd)
+```
+
+As variáveis têm unidades e ordens de grandeza diferentes. A idade está em anos, entre 15 e 22. As faltas estão em número de faltas, de 0 a 32. Já G1, G2 e G3 são notas, de 0 a 20. Por isso, as faltas têm uma variação muito maior que as outras só por causa da escala. Se não padronizar, a variável com maior escala vai dominar a análise, não porque é mais importante, mas só porque os números são maiores.
+
+## Padronização
+
+Temos como padronização em códigos R:
+
+```{r}
+variaveis <- dados[, c("age", "absences", "G1", "G2", "G3")]
+dados_pad <- scale(variaveis)
+```
+
+Verificação:
+
+```{r}
+round(colMeans(dados_pad), 2)
+round(apply(dados_pad, 2, sd), 2)
+```
+
+Após a padronização, todas as variáveis passam a ter média aproximadamente 0 e desvio-padrão aproximadamente 1, ficando na mesma escala.
+
+## Matriz de Correlações
+
+```{r}
+cor(dados[, c("age", "absences", "G1", "G2", "G3")])
+```
+
+O par com maior correlação positiva é G1 e G2, em torno de 0,85, mostrando que as notas dos dois primeiros períodos variam muito juntas. O par com menor correlação é idade e faltas, com correlação próxima de zero, mostrando que elas quase não variam juntas. As variáveis G1, G2 e G3 parecem apresentar informações semelhantes, pois todas têm correlações altas e positivas entre si.
+
+## Representações Multivariadas
+
+Matriz de diagramas de dispersão:
+
+```{r}
+pairs(dados[, c("age", "absences", "G1", "G2", "G3")], main = "Matriz de Diagramas de Dispersão")
+```
+
+Mapa de calor das correlações:
+
+```{r}
+heatmap(cor(dados[, c("age", "absences", "G1", "G2", "G3")]), main = "Mapa de Calor das Correlações")
+```
+
+Na matriz de dispersão, vê-se claramente que G1, G2 e G3 formam nuvens alinhadas subindo, mostrando associação forte. Já idade e faltas formam nuvens espalhadas, sem padrão. No mapa de calor, o bloco das notas aparece mais forte, confirmando que elas têm informações semelhantes.
+
+## Distâncias entre Observações
+
+Distâncias euclidianas com variáveis padronizadas:
+
+```{r}
+distancias <- as.matrix(dist(dados_pad))
+```
+
+Escolhendo o estudante 1:
+
+```{r}
+d1 <- sort(distancias[1, ])
+# 3 mais próximos
+head(d1, 4)
+
+# 3 mais distantes
+tail(d1, 3)
+```
+
+Dizer que dois estudantes são próximos significa que eles são parecidos considerando juntas idade, faltas e as três notas. Dizer que são distantes significa que eles são diferentes nesse conjunto. Por exemplo, os mais próximos do estudante 1 têm idade, faltas e notas parecidas com ele, enquanto os mais distantes têm um perfil bem diferente.
+
+# Conclusão
+
+**Distribuição de G3:** A nota final tem como característica mais importante a concentração em torno de 12 pontos, com a maioria dos alunos entre 10 e 14 pontos, mas com a presença de alguns alunos com notas muito baixas, próximas de zero, que puxam a distribuição levemente para a esquerda. Isso mostra uma turma, em geral, com desempenho mediano, mas com uma desigualdade interna importante.
+
+**Associação entre duas qualitativas:** A escola e o endereço não são independentes. A composição de residência é bem diferente entre as escolas: a GP é majoritariamente urbana, enquanto a MS é dividida, com leve maioria rural. Ou seja, onde o aluno mora está associado à escola onde ele estuda.
+
+**Relação entre G1 e G3:** Existe uma relação forte e positiva entre a nota do 1º período e a nota final. Quem começa bem tende a terminar bem, e quem começa mal tende a terminar mal. Isso mostra que o desempenho do aluno já se mostra logo no início do ano.
+
+**Relação entre School e G3:** Toda a distribuição da GP está deslocada para notas mais altas em relação à MS. Não é só a média que é maior, a mediana e os quartis também são maiores na GP, mostrando que o aluno típico da GP tem desempenho superior ao aluno típico da MS.
+
+**Grau de associação (R²):** Apesar dessa diferença entre as escolas, o R² mostrou que só cerca de 8,5% da variabilidade das notas está associada à escola. Isso significa que a maior parte da diferença entre os alunos acontece DENTRO da mesma escola, entre colegas da mesma escola. A escola importa, mas não explica tudo.
+
+**Exploração multivariada:** Quando olhamos tudo junto, vimos que G1, G2 e G3 trazem informações muito parecidas, elas variam juntas. Já a idade e as faltas formam outro padrão, quase independente das notas. Isso mostra que as três notas poderiam ser resumidas, em grande parte, por um mesmo desempenho geral do aluno.
+
+**Limitação da análise:** Uma limitação importante é que a análise é apenas descritiva e feita só com este conjunto de dados, de alunos de Língua Portuguesa de duas escolas de Portugal. Por isso, não podemos generalizar para outras escolas, outros anos ou outras disciplinas, e não podemos afirmar que a escola CAUSA nota maior, pois outros fatores, como estudo em casa, apoio da família e motivação, não foram analisados aqui.
+
+Em resumo, o banco mostra uma turma com desempenho concentrado em torno de 12 pontos, com um desempenho que já se prevê desde o 1º período, com diferenças entre GP e MS, mas com a maior parte da variação vindo das diferenças entre os próprios alunos, e não só da escola.
+
+# Declaração de Uso de Inteligência Artificial
+
+Foi utilizado o Meta AI como apoio para a realização deste trabalho.
+
+A ferramenta foi utilizada para ajudar na elaboração dos códigos em R e na organização dos textos de interpretação.
+
+Exemplos de uso foram: pedido de apoio para a elaboração do diagrama de dispersão da Etapa 4 e pedido de apoio para a escolha do gráfico de barras da Etapa 3. Alguns resultados sugeridos foram corrigidos após a verificação.
+
+Para verificar, todos os códigos foram executados no Quarto e foi conferido se os valores escritos nos textos estavam iguais aos valores calculados pelo R. Também foram relidos os enunciados para confirmar se cada item estava correto.
